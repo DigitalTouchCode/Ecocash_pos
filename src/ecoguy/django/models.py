@@ -6,8 +6,8 @@ from django.db import models
 from django.db.models import Sum
 from django.utils import timezone
 
-from ecocash_pos.config import MerchantConfig
-from ecocash_pos.outcome import CASHIER_MESSAGES, Decline
+from ecoguy.config import MerchantConfig
+from ecoguy.outcome import CASHIER_MESSAGES, Decline
 
 from .fields import SecretField
 

@@ -40,7 +40,7 @@ def _golive(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="ecocash_pos")
+    parser = argparse.ArgumentParser(prog="ecoguy")
     sub = parser.add_subparsers(dest="command", required=True)
     golive = sub.add_parser("golive", help="run TC001 to TC006 and write the evidence")
     golive.add_argument("--msisdn", default="771234567")

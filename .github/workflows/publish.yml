@@ -26,7 +26,7 @@ jobs:
       - name: Check tag matches package version
         if: github.event_name == 'release'
         run: |
-          version=$(python -c "import re,pathlib; print(re.search(r'__version__ = \"(.+?)\"', pathlib.Path('src/ecocash_pos/__init__.py').read_text()).group(1))")
+          version=$(python -c "import re,pathlib; print(re.search(r'__version__ = \"(.+?)\"', pathlib.Path('src/ecoguy/__init__.py').read_text()).group(1))")
           test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
       - run: python -m build
       - run: twine check --strict dist/*

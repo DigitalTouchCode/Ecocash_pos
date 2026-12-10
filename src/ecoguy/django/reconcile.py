@@ -2,7 +2,7 @@ from datetime import datetime, time
 
 from django.utils import timezone
 
-from ecocash_pos.reconcile import LedgerRow, reconcile
+from ecoguy.reconcile import LedgerRow, reconcile
 
 from . import conf
 from .models import Transaction

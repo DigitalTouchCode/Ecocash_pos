@@ -1,10 +1,10 @@
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from ecocash_pos import EcoCashClient, SimulatedEcoCash
-from ecocash_pos.golive import GoLiveKit
-from ecocash_pos.reconcile import LedgerRow, SaleLine, reconcile
-from ecocash_pos.resilience import RetryPolicy
+from ecoguy import EcoCashClient, SimulatedEcoCash
+from ecoguy.golive import GoLiveKit
+from ecoguy.reconcile import LedgerRow, SaleLine, reconcile
+from ecoguy.resilience import RetryPolicy
 
 T0 = datetime(2026, 12, 2, 9, 0, tzinfo=timezone.utc)
 

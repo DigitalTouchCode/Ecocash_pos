@@ -6,7 +6,7 @@ import django.db.models.deletion
 from django.conf import settings
 from django.db import migrations, models
 
-import ecocash_pos.django.fields
+import ecoguy.django.fields
 
 
 class Migration(migrations.Migration):
@@ -28,9 +28,9 @@ class Migration(migrations.Migration):
                 ('environment', models.CharField(choices=[('sandbox', 'Sandbox'), ('live', 'Live')], default='sandbox', max_length=10)),
                 ('base_url', models.CharField(blank=True, max_length=255)),
                 ('username', models.CharField(max_length=200)),
-                ('password', ecocash_pos.django.fields.SecretField()),
+                ('password', ecoguy.django.fields.SecretField()),
                 ('merchant_code', models.CharField(max_length=100)),
-                ('merchant_pin', ecocash_pos.django.fields.SecretField()),
+                ('merchant_pin', ecoguy.django.fields.SecretField()),
                 ('merchant_number', models.CharField(max_length=50)),
                 ('terminal_id', models.CharField(default='POS001', max_length=100)),
                 ('merchant_name', models.CharField(max_length=255)),
@@ -72,8 +72,8 @@ class Migration(migrations.Migration):
                 ('updated_at', models.DateTimeField(auto_now=True)),
                 ('approved_by', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to=settings.AUTH_USER_MODEL)),
                 ('initiated_by', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to=settings.AUTH_USER_MODEL)),
-                ('merchant', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='transactions', to='ecocash_pos.merchant')),
-                ('original', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='refunds', to='ecocash_pos.transaction')),
+                ('merchant', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='transactions', to='ecoguy.merchant')),
+                ('original', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='refunds', to='ecoguy.transaction')),
             ],
             options={
                 'ordering': ['-created_at'],
@@ -87,8 +87,8 @@ class Migration(migrations.Migration):
                 ('remote_addr', models.CharField(blank=True, max_length=64)),
                 ('verified', models.BooleanField(default=False)),
                 ('received_at', models.DateTimeField(auto_now_add=True)),
-                ('merchant', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='callbacks', to='ecocash_pos.merchant')),
-                ('transaction', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='callbacks', to='ecocash_pos.transaction')),
+                ('merchant', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='callbacks', to='ecoguy.merchant')),
+                ('transaction', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='callbacks', to='ecoguy.transaction')),
             ],
             options={
                 'ordering': ['-received_at'],
@@ -103,7 +103,7 @@ class Migration(migrations.Migration):
                 ('source', models.CharField(max_length=20)),
                 ('payload', models.JSONField(blank=True, default=dict)),
                 ('at', models.DateTimeField(auto_now_add=True)),
-                ('transaction', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='events', to='ecocash_pos.transaction')),
+                ('transaction', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='events', to='ecoguy.transaction')),
             ],
             options={
                 'ordering': ['at', 'id'],
@@ -111,11 +111,11 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name='transaction',
-            index=models.Index(fields=['merchant', 'status', '-created_at'], name='ecocash_pos_merchan_96c171_idx'),
+            index=models.Index(fields=['merchant', 'status', '-created_at'], name='ecoguy_tran_merchan_3900ea_idx'),
         ),
         migrations.AddIndex(
             model_name='transaction',
-            index=models.Index(fields=['scope', '-created_at'], name='ecocash_pos_scope_acc7e0_idx'),
+            index=models.Index(fields=['scope', '-created_at'], name='ecoguy_tran_scope_e2dc3f_idx'),
         ),
         migrations.AddConstraint(
             model_name='transaction',

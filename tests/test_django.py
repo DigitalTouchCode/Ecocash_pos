@@ -5,13 +5,13 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 
-from ecocash_pos import Decline, RefundNotAllowed, SimulatedEcoCash, ValidationError
-from ecocash_pos.django import conf, signals
-from ecocash_pos.django.models import CallbackReceipt, Merchant, Transaction
-from ecocash_pos.django.reconcile import run as reconcile_run
-from ecocash_pos.django.services import PaymentService, sweep
-from ecocash_pos.reconcile import SaleLine
-from ecocash_pos.resilience import RetryPolicy, reset_breakers
+from ecoguy import Decline, RefundNotAllowed, SimulatedEcoCash, ValidationError
+from ecoguy.django import conf, signals
+from ecoguy.django.models import CallbackReceipt, Merchant, Transaction
+from ecoguy.django.reconcile import run as reconcile_run
+from ecoguy.django.services import PaymentService, sweep
+from ecoguy.reconcile import SaleLine
+from ecoguy.resilience import RetryPolicy, reset_breakers
 
 pytestmark = pytest.mark.django_db
 MSISDN = "0771234567"
@@ -144,7 +144,7 @@ def test_callback_is_untrusted_and_triggers_lookup(client, svc, sim, merchant):
     txn = svc.charge(MSISDN, "4.00")
     from django.test import RequestFactory
 
-    from ecocash_pos.django import views
+    from ecoguy.django import views
     request = RequestFactory().post(f"/{merchant.id}/callback/", data='{"clientCorrelator": "%s", "status": "FAILED"}' % txn.correlator, content_type="application/json")
     response = views.callback(request, merchant.id)
     assert response.status_code == 200
@@ -167,13 +167,13 @@ def test_reconciliation_against_sales(svc, sim):
 def test_secrets_encrypted_at_rest_when_key_set(settings, merchant):
     from cryptography.fernet import Fernet
     from django.db import connection
-    settings.ECOCASH_POS = {"SECRET_KEY": Fernet.generate_key().decode()}
+    settings.ECOGUY = {"SECRET_KEY": Fernet.generate_key().decode()}
     m = Merchant.objects.create(
         name="Enc", username="u", password="topsecret", merchant_code="1", merchant_pin="4321",
         merchant_number="1", merchant_name="Enc",
     )
     with connection.cursor() as cursor:
-        cursor.execute("select password, merchant_pin from ecocash_pos_merchant where id = %s", [m.id.hex])
+        cursor.execute("select password, merchant_pin from ecoguy_merchant where id = %s", [m.id.hex])
         stored = cursor.fetchone()
     assert stored[0].startswith("enc:") and "topsecret" not in stored[0] and stored[1].startswith("enc:")
     assert Merchant.objects.get(pk=m.pk).password == "topsecret"
@@ -183,7 +183,7 @@ def test_secrets_encrypted_at_rest_when_key_set(settings, merchant):
 def test_callback_rejects_non_object_json(client, merchant):
     from django.test import RequestFactory
 
-    from ecocash_pos.django import views
+    from ecoguy.django import views
     request = RequestFactory().post(f"/{merchant.id}/callback/", data='[1, 2]', content_type="application/json")
     response = views.callback(request, merchant.id)
     assert response.status_code == 400
@@ -193,8 +193,8 @@ def test_callback_rejects_non_object_json(client, merchant):
 def test_callback_rejects_oversized_body(settings, merchant):
     from django.test import RequestFactory
 
-    from ecocash_pos.django import views
-    settings.ECOCASH_POS = {"CALLBACK_MAX_BODY_BYTES": 4}
+    from ecoguy.django import views
+    settings.ECOGUY = {"CALLBACK_MAX_BODY_BYTES": 4}
     request = RequestFactory().post(f"/{merchant.id}/callback/", data='{"a":1}', content_type="application/json")
     response = views.callback(request, merchant.id)
     assert response.status_code == 413
@@ -203,8 +203,8 @@ def test_callback_rejects_oversized_body(settings, merchant):
 def test_secret_field_can_enforce_encryption(settings):
     from django.core.exceptions import ImproperlyConfigured
 
-    from ecocash_pos.django.fields import SecretField
-    settings.ECOCASH_POS = {"REQUIRE_ENCRYPTION": True}
+    from ecoguy.django.fields import SecretField
+    settings.ECOGUY = {"REQUIRE_ENCRYPTION": True}
     with pytest.raises(ImproperlyConfigured):
         SecretField().get_prep_value("do-not-store-plain")
 

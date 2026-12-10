@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ecocash-pos"
+name = "ecoguy"
 dynamic = ["version"]
 description = "EcoCash Instant Payment for point of sale systems: safe charges, refunds, reconciliation, a Django ledger and an offline simulator."
 readme = "README.md"
@@ -43,10 +43,10 @@ xlsx = ["openpyxl>=3.1"]
 dev = ["pytest>=7", "pytest-django>=4.5", "Django>=4.2", "cryptography>=41", "openpyxl>=3.1", "ruff>=0.6"]
 
 [project.entry-points.pytest11]
-ecocash_pos = "ecocash_pos.pytest_plugin"
+ecoguy = "ecoguy.pytest_plugin"
 
 [tool.setuptools.dynamic]
-version = { attr = "ecocash_pos.__version__" }
+version = { attr = "ecoguy.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -14,7 +14,7 @@ def _fernet():
     try:
         from cryptography.fernet import Fernet
     except ImportError as exc:
-        raise ImproperlyConfigured("Install ecocash-pos[crypto] to encrypt merchant secrets") from exc
+        raise ImproperlyConfigured("Install ecoguy[crypto] to encrypt merchant secrets") from exc
     return Fernet(key.encode() if isinstance(key, str) else key)
 
 
@@ -27,7 +27,7 @@ class SecretField(models.TextField):
                 return PREFIX + fernet.encrypt(value.encode()).decode()
             if conf.get("REQUIRE_ENCRYPTION"):
                 raise ImproperlyConfigured(
-                    "ECOCASH_POS['SECRET_KEY'] and ecocash-pos[crypto] are required "
+                    "ECOGUY['SECRET_KEY'] and ecoguy[crypto] are required "
                     "when REQUIRE_ENCRYPTION is enabled"
                 )
         return value
@@ -36,7 +36,7 @@ class SecretField(models.TextField):
         if value and value.startswith(PREFIX):
             fernet = _fernet()
             if fernet is None:
-                raise ImproperlyConfigured("ECOCASH_POS['SECRET_KEY'] is required to read encrypted merchant secrets")
+                raise ImproperlyConfigured("ECOGUY['SECRET_KEY'] is required to read encrypted merchant secrets")
             return fernet.decrypt(value[len(PREFIX):].encode()).decode()
         return value
 
@@ -46,9 +46,9 @@ class SecretField(models.TextField):
             errors.append(
                 Warning(
                     "EcoCash merchant secrets are stored in plain text.",
-                    hint="Set ECOCASH_POS['SECRET_KEY'] to a Fernet key and install ecocash-pos[crypto].",
+                    hint="Set ECOGUY['SECRET_KEY'] to a Fernet key and install ecoguy[crypto].",
                     obj=self,
-                    id="ecocash_pos.W001",
+                    id="ecoguy.W001",
                 )
             )
         return errors

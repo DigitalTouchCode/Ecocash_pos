@@ -3,7 +3,7 @@ from datetime import date
 
 from django.core.management.base import BaseCommand, CommandError
 
-from ecocash_pos.django import reconcile
+from ecoguy.django import reconcile
 
 
 class Command(BaseCommand):

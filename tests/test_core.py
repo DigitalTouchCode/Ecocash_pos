@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from ecocash_pos import (
+from ecoguy import (
     ChargeRequest,
     CircuitOpen,
     Decline,
@@ -10,11 +10,11 @@ from ecocash_pos import (
     Status,
     ValidationError,
 )
-from ecocash_pos.errors import AuthError, EcoCashError
-from ecocash_pos.money import to_money
-from ecocash_pos.outcome import parse
-from ecocash_pos.phone import normalize_msisdn
-from ecocash_pos.resilience import BreakerConfig, CircuitBreaker, RetryPolicy
+from ecoguy.errors import AuthError, EcoCashError
+from ecoguy.money import to_money
+from ecoguy.outcome import parse
+from ecoguy.phone import normalize_msisdn
+from ecoguy.resilience import BreakerConfig, CircuitBreaker, RetryPolicy
 
 MSISDN = "0771234567"
 
@@ -132,7 +132,7 @@ def test_refund_response_lost_is_uncertain_and_not_resent(ecocash_client, ecocas
 
 def test_breaker_ignores_business_declines_and_opens_on_outages(ecocash_config, ecocash_sim):
     breaker = CircuitBreaker(BreakerConfig(failure_threshold=3, recovery_seconds=10), clock=lambda: ecocash_sim.now)
-    from ecocash_pos import EcoCashClient
+    from ecoguy import EcoCashClient
     client = EcoCashClient(ecocash_config, transport=ecocash_sim, breaker=breaker, retry=RetryPolicy(attempts=1), sleep=ecocash_sim.advance)
     original = ChargeRequest(MSISDN, Decimal("1.00"))
     client.charge(original)

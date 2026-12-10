@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from ecocash_pos.django.services import sweep
+from ecoguy.django.services import sweep
 
 
 class Command(BaseCommand):

@@ -1,10 +1,10 @@
-# EcoCash POS
+# EcoGuy
 
 [![Tests](https://github.com/DigitalTouchCode/Ecocash_pos/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/DigitalTouchCode/Ecocash_pos/actions/workflows/tests.yml)
-[![PyPI](https://img.shields.io/pypi/v/ecocash-pos.svg)](https://pypi.org/project/ecocash-pos/)
-[![Python](https://img.shields.io/pypi/pyversions/ecocash-pos.svg)](https://pypi.org/project/ecocash-pos/)
-[![Django](https://img.shields.io/pypi/frameworkversions/django/ecocash-pos.svg)](https://pypi.org/project/ecocash-pos/)
-[![Downloads](https://static.pepy.tech/badge/ecocash-pos/month)](https://pepy.tech/project/ecocash-pos)
+[![PyPI](https://img.shields.io/pypi/v/ecoguy.svg)](https://pypi.org/project/ecoguy/)
+[![Python](https://img.shields.io/pypi/pyversions/ecoguy.svg)](https://pypi.org/project/ecoguy/)
+[![Django](https://img.shields.io/pypi/frameworkversions/django/ecoguy.svg)](https://pypi.org/project/ecoguy/)
+[![Downloads](https://static.pepy.tech/badge/ecoguy/month)](https://pepy.tech/project/ecoguy)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -29,13 +29,13 @@ Python 3.11 or newer is required. Django 4.2 or newer is required for the Django
 
 ```bash
 # Core client
-pip install ecocash-pos
+pip install ecoguy
 
 # Django integration
-pip install "ecocash-pos[django]"
+pip install "ecoguy[django]"
 
 # Django, credential encryption, and XLSX reports
-pip install "ecocash-pos[django,crypto,xlsx]"
+pip install "ecoguy[django,crypto,xlsx]"
 
 # Development and tests from a repository checkout
 pip install -e ".[dev]"
@@ -50,10 +50,10 @@ Add the package to your Django settings and configure encryption using a Fernet 
 ```python
 INSTALLED_APPS = [
     # Django and your other apps...
-    "ecocash_pos.django",
+    "ecoguy.django",
 ]
 
-ECOCASH_POS = {
+ECOGUY = {
     "SECRET_KEY": "<fernet-key-from-your-secret-store>",
     "REQUIRE_ENCRYPTION": True,
 }
@@ -84,7 +84,7 @@ python manage.py ecocash_encrypt_secrets
 Create a merchant in Django admin (`/admin/`) or in application code. The values must come from EcoCash for the relevant sandbox or live account. Keep real credentials out of source code.
 
 ```python
-from ecocash_pos.django.models import Merchant
+from ecoguy.django.models import Merchant
 
 merchant = Merchant.objects.create(
     name="Harare CBD",
@@ -108,8 +108,8 @@ Limit who can create or view merchant records. With `REQUIRE_ENCRYPTION=True`, c
 Use `PaymentService` to create the payment and its ledger record. Use your sale ID for `sale_ref` and a stable unique `request_id` for this payment attempt.
 
 ```python
-from ecocash_pos.django.models import Merchant, Transaction
-from ecocash_pos.django.services import PaymentService
+from ecoguy.django.models import Merchant, Transaction
+from ecoguy.django.services import PaymentService
 
 merchant = Merchant.objects.get(scope="harare-cbd", is_active=True)
 service = PaymentService(merchant)
@@ -140,7 +140,7 @@ If a request times out or has an uncertain result, do not issue a new charge. Ke
 The ledger is stored in your Django database. Inspect it in Django admin or query it with the package models:
 
 ```python
-from ecocash_pos.django.models import Transaction
+from ecoguy.django.models import Transaction
 
 recent = Transaction.objects.filter(
     merchant=merchant,
@@ -198,7 +198,7 @@ Include the package URL patterns in your project:
 from django.urls import include, path
 
 urlpatterns = [
-    path("ecocash/", include("ecocash_pos.django.urls")),
+    path("ecocash/", include("ecoguy.django.urls")),
 ]
 ```
 
@@ -216,7 +216,7 @@ python manage.py ecocash_reconcile --from 2026-12-01 --to 2026-12-02 --csv
 
 ```python
 from decimal import Decimal
-from ecocash_pos import ChargeRequest, EcoCashClient, MerchantConfig
+from ecoguy import ChargeRequest, EcoCashClient, MerchantConfig
 
 config = MerchantConfig(
     username="YOUR_USERNAME",
@@ -248,7 +248,7 @@ pytest
 Run the simulated evidence kit:
 
 ```bash
-python -m ecocash_pos golive --simulate --xlsx evidence.xlsx
+python -m ecoguy golive --simulate --xlsx evidence.xlsx
 ```
 
 For interactive Django sandbox checks:

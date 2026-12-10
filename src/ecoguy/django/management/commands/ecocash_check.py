@@ -2,8 +2,8 @@ import json
 
 from django.core.management.base import BaseCommand, CommandError
 
-from ecocash_pos.django.models import Transaction
-from ecocash_pos.django.services import PaymentService
+from ecoguy.django.models import Transaction
+from ecoguy.django.services import PaymentService
 
 
 class Command(BaseCommand):

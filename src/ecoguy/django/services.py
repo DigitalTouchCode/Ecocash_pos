@@ -4,8 +4,8 @@ from datetime import timedelta
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
-from ecocash_pos.client import EcoCashClient
-from ecocash_pos.errors import (
+from ecoguy.client import EcoCashClient
+from ecoguy.errors import (
     APIError,
     AuthError,
     CircuitOpen,
@@ -13,12 +13,12 @@ from ecocash_pos.errors import (
     NotFound,
     ReadTimeout,
 )
-from ecocash_pos.models import ChargeRequest, RefundRequest
-from ecocash_pos.money import normalize_currency, to_money
-from ecocash_pos.outcome import Status
-from ecocash_pos.phone import normalize_msisdn
-from ecocash_pos.refunds import check_refund
-from ecocash_pos.resilience import RetryPolicy
+from ecoguy.models import ChargeRequest, RefundRequest
+from ecoguy.money import normalize_currency, to_money
+from ecoguy.outcome import Status
+from ecoguy.phone import normalize_msisdn
+from ecoguy.refunds import check_refund
+from ecoguy.resilience import RetryPolicy
 
 from . import conf, signals
 from .models import Transaction
@@ -122,7 +122,7 @@ class PaymentService:
             with transaction.atomic():
                 locked = Transaction.objects.select_for_update().get(pk=original.pk)
                 if not locked.is_charge or locked.status != Transaction.SUCCESS or not locked.ecocash_reference:
-                    from ecocash_pos.errors import RefundNotAllowed
+                    from ecoguy.errors import RefundNotAllowed
 
                     raise RefundNotAllowed("Only a confirmed EcoCash payment can be refunded")
                 check_refund(locked.amount, locked.committed_refunds(), amount)

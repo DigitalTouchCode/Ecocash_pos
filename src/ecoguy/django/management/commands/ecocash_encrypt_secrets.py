@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand, CommandError
 
-from ecocash_pos.django import conf
-from ecocash_pos.django.models import Merchant
+from ecoguy.django import conf
+from ecoguy.django.models import Merchant
 
 
 class Command(BaseCommand):
@@ -9,11 +9,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         if not conf.get("SECRET_KEY"):
-            raise CommandError("Set ECOCASH_POS['SECRET_KEY'] before encrypting merchant credentials.")
+            raise CommandError("Set ECOGUY['SECRET_KEY'] before encrypting merchant credentials.")
         try:
             from cryptography.fernet import Fernet  # noqa: F401
         except ImportError as exc:
-            raise CommandError("Install ecocash-pos[crypto] before encrypting merchant credentials.") from exc
+            raise CommandError("Install ecoguy[crypto] before encrypting merchant credentials.") from exc
 
         updated = 0
         for merchant in Merchant.objects.all().iterator():

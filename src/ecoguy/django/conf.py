@@ -22,7 +22,7 @@ _override = {}
 def get(name):
     if name in _override:
         return _override[name]
-    return getattr(settings, "ECOCASH_POS", {}).get(name, DEFAULTS[name])
+    return getattr(settings, "ECOGUY", {}).get(name, DEFAULTS[name])
 
 
 def resolve(value):

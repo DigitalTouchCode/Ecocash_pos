@@ -1,8 +1,8 @@
 from django.core.management.base import BaseCommand, CommandError
 
-from ecocash_pos.django.models import Merchant
-from ecocash_pos.django.services import build_client
-from ecocash_pos.golive import GoLiveKit
+from ecoguy.django.models import Merchant
+from ecoguy.django.services import build_client
+from ecoguy.golive import GoLiveKit
 
 
 class Command(BaseCommand):

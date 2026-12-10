@@ -9,7 +9,7 @@ from urllib3.exceptions import (
 
 from .errors import ConnectError, ReadTimeout
 
-log = logging.getLogger("ecocash_pos")
+log = logging.getLogger("ecoguy")
 
 SECRET_KEYS = ("pin", "password", "secret", "token", "authorization")
 

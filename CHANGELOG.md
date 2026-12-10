@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- Rename the package to EcoGuy: install `ecoguy`, import `ecoguy`, configure with the `ECOGUY` settings dict and the `ecoguy` Django app label
 - Add GitHub Actions for tests, linting, packaging checks and PyPI trusted publishing
-- Read the package version from `ecocash_pos.__version__` and add project URLs and classifiers
+- Read the package version from `ecoguy.__version__` and add project URLs and classifiers
 - Fix the test suite failing when the package is installed, caused by registering the pytest plugin twice
 - Chain exceptions explicitly in error paths
 
