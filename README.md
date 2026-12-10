@@ -4,7 +4,6 @@
 [![PyPI](https://img.shields.io/pypi/v/ecoguy.svg?v=2)](https://pypi.org/project/ecoguy/)
 [![Python](https://img.shields.io/pypi/pyversions/ecoguy.svg?v=2)](https://pypi.org/project/ecoguy/)
 [![Django](https://img.shields.io/pypi/frameworkversions/django/ecoguy.svg?v=2)](https://pypi.org/project/ecoguy/)
-[![Downloads](https://static.pepy.tech/badge/ecoguy?v=2)](https://pepy.tech/project/ecoguy)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json&v=2)](https://github.com/astral-sh/ruff)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg?v=2)](LICENSE)
 
