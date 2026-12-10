@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecocash-pos"
+dynamic = ["version"]
+description = "EcoCash Instant Payment for point of sale systems: safe charges, refunds, reconciliation, a Django ledger and an offline simulator."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "DigitalTouch" }]
+keywords = ["ecocash", "zimbabwe", "payments", "pos", "django"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Point-Of-Sale",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = ["requests>=2.28"]
+
+[project.urls]
+Homepage = "https://github.com/DigitalTouchCode/Ecocash_pos"
+Repository = "https://github.com/DigitalTouchCode/Ecocash_pos"
+Issues = "https://github.com/DigitalTouchCode/Ecocash_pos/issues"
+Changelog = "https://github.com/DigitalTouchCode/Ecocash_pos/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+django = ["Django>=4.2"]
+crypto = ["cryptography>=41"]
+xlsx = ["openpyxl>=3.1"]
+dev = ["pytest>=7", "pytest-django>=4.5", "Django>=4.2", "cryptography>=41", "openpyxl>=3.1", "ruff>=0.6"]
+
+[project.entry-points.pytest11]
+ecocash_pos = "ecocash_pos.pytest_plugin"
+
+[tool.setuptools.dynamic]
+version = { attr = "ecocash_pos.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "W"]
+ignore = ["E501"]
